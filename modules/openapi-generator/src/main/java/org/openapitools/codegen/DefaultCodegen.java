@@ -3613,6 +3613,26 @@ public class DefaultCodegen implements CodegenConfig {
         return descendentSchemas;
     }
 
+    private String getDiscriminatorPropertyType(String schemaName, String discriminatorPropertyName, Schema schema) {
+
+        String propertyType;
+        if(schema.getOneOf() != null && (schema.getProperties() == null || schema.getProperties().isEmpty())) {
+            return ((List<Schema>) schema.getOneOf()).stream()
+                    .map(oneOfSchema -> unaliasSchema(oneOfSchema))
+                    .flatMap(oneOfSchema -> oneOfSchema.getProperties().entrySet().stream())
+                    .filter(entry -> ((Entry) entry).getKey().equals(discriminatorPropertyName))
+                    .map(entry -> ((Entry) entry).getValue().toString())
+                    .findFirst().orElse(typeMapping.get("string")).toString();
+        } else {
+            return Optional.ofNullable(schema.getProperties())
+                    .map(p -> (Schema<?>) p.get(discriminatorPropertyName))
+                    .map(Schema::get$ref)
+                    .map(ModelUtils::getSimpleRef)
+                    .map(this::toModelName)
+                    .orElseGet(() -> typeMapping.get("string"));
+        }
+    }
+
     protected CodegenDiscriminator createDiscriminator(String schemaName, Schema schema) {
         Discriminator sourceDiscriminator = recursiveGetDiscriminator(schema, new ArrayList<Schema>());
         if (sourceDiscriminator == null) {
@@ -3627,7 +3647,7 @@ public class DefaultCodegen implements CodegenConfig {
         if (sourceDiscriminator.getExtensions() != null) {
             discriminator.setVendorExtensions(sourceDiscriminator.getExtensions());
         }
-
+        typeMapping.get("string");
         // FIXME: there are other ways to define the type of the discriminator property (inline
         //  for example). Handling those scenarios is too complicated for me, I'm leaving it for
         //  the future..
@@ -3638,7 +3658,8 @@ public class DefaultCodegen implements CodegenConfig {
                         .map(ModelUtils::getSimpleRef)
                         .map(this::toModelName)
                         .orElseGet(() -> typeMapping.get("string"));
-        discriminator.setPropertyType(propertyType);
+
+        discriminator.setPropertyType(getDiscriminatorPropertyType(schemaName, discriminatorPropertyName, schema));
 
         // check to see if the discriminator property is an enum string
         boolean isEnum = Optional

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Analyst / Data Engineer Interview Prep Checklist (AI + Modern Stack)</title>
+    <style>
+        :root {
+          --bg: #0b1020;
+          --card: #111a33;
+          --text: #e9ecf1;
+          --muted: #b8c0d0;
+          --accent: #7aa2ff;
+          --border: rgba(255,255,255,0.12);
+          --ok: #44d19a;
+          --warn: #ffd166;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+          background: radial-gradient(1200px 600px at 20% 0%, rgba(122,162,255,0.16), transparent 55%),
+                      radial-gradient(900px 500px at 90% 10%, rgba(68,209,154,0.10), transparent 55%),
+                      var(--bg);
+          color: var(--text);
+          line-height: 1.45;
+          padding: 24px;
+        }
+        .container { max-width: 980px; margin: 0 auto; }
+        header {
+          display: flex;
+          gap: 16px;
+          align-items: flex-start;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          margin-bottom: 16px;
+        }
+        h1 { font-size: 22px; margin: 0; }
+        .subtitle { color: var(--muted); margin-top: 6px; font-size: 14px; }
+        .actions {
+          display: flex; gap: 10px; flex-wrap: wrap;
+          align-items: center;
+        }
+        button {
+          background: transparent;
+          color: var(--text);
+          border: 1px solid var(--border);
+          padding: 10px 12px;
+          border-radius: 10px;
+          cursor: pointer;
+          font-weight: 600;
+        }
+        button:hover { border-color: rgba(255,255,255,0.25); }
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(12, 1fr);
+          gap: 14px;
+          margin-top: 14px;
+        }
+        .card {
+          grid-column: span 12;
+          background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 14px 14px;
+        }
+        @media (min-width: 860px) {
+          .card.half { grid-column: span 6; }
+        }
+        h2 {
+          font-size: 16px;
+          margin: 0 0 10px 0;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .pill {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          color: var(--muted);
+        }
+        .pill.accent { color: var(--accent); border-color: rgba(122,162,255,0.35); }
+        .pill.ok { color: var(--ok); border-color: rgba(68,209,154,0.35); }
+        .pill.warn { color: var(--warn); border-color: rgba(255,209,102,0.35); }
+
+        details {
+          border-radius: 14px;
+          border: 1px solid rgba(255,255,255,0.10);
+          background: rgba(17,26,51,0.45);
+          padding: 10px 12px;
+          margin: 10px 0;
+        }
+        details[open] { background: rgba(17,26,51,0.65); }
+        summary {
+          cursor: pointer;
+          font-weight: 700;
+          color: var(--text);
+          outline: none;
+        }
+        .muted { color: var(--muted); font-size: 13px; }
+        ul { margin: 10px 0 0 0; padding-left: 18px; }
+        li { margin: 6px 0; }
+        .checklist label {
+          display: flex;
+          gap: 10px;
+          align-items: flex-start;
+          padding: 8px 8px;
+          border-radius: 10px;
+        }
+        .checklist label:hover { background: rgba(255,255,255,0.04); }
+        input[type="checkbox"] { margin-top: 3px; transform: scale(1.1); }
+        .progress-wrap {
+          display: grid;
+          gap: 8px;
+          margin-top: 10px;
+        }
+        .progress {
+          height: 10px;
+          border-radius: 999px;
+          background: rgba(255,255,255,0.10);
+          overflow: hidden;
+          border: 1px solid rgba(255,255,255,0.10);
+        }
+        .bar {
+          height: 100%;
+          width: 0%;
+          background: linear-gradient(90deg, rgba(122,162,255,0.9), rgba(68,209,154,0.85));
+          transition: width 200ms ease;
+        }
+        .footer-note {
+          margin-top: 14px;
+          color: var(--muted);
+          font-size: 12px;
+        }
+        .tagline { color: var(--muted); font-size: 13px; }
+        .kpi {
+          display: flex; gap: 12px; flex-wrap: wrap;
+          margin-top: 8px;
+        }
+        .kpi .box {
+          border: 1px solid rgba(255,255,255,0.12);
+          border-radius: 12px;
+          padding: 10px 12px;
+          min-width: 170px;
+          background: rgba(17,26,51,0.45);
+        }
+        .kpi .val { font-size: 18px; font-weight: 800; }
+        .kpi .lbl { font-size: 12px; color: var(--muted); }
+        .small { font-size: 12px; color: var(--muted); }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1>Interview Prep Checklist — Data Analyst / Data Engineer (AI + Modern Stack)</h1>
+            <div class="subtitle">
+                Focus areas for SQL • Python • Power BI • Azure Data Factory • Databricks • Snowflake • AI/GenAI
+            </div>
+            <div class="kpi">
+                <div class="box">
+                    <div class="val" id="doneCount">0</div>
+                    <div class="lbl">items completed</div>
+                </div>
+                <div class="box">
+                    <div class="val" id="totalCount">0</div>
+                    <div class="lbl">total items</div>
+                </div>
+                <div class="box">
+                    <div class="val" id="percentDone">0%</div>
+                    <div class="lbl">progress</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="expandAll">Expand all</button>
+            <button id="collapseAll">Collapse all</button>
+            <button id="checkAll">Check all</button>
+            <button id="uncheckAll">Uncheck all</button>
+            <button id="reset">Reset (clear saved)</button>
+        </div>
+    </header>
+
+    <div class="card">
+        <h2>Overall Progress <span class="pill accent">auto-saves in this browser</span></h2>
+        <div class="progress-wrap">
+            <div class="progress" aria-label="overall progress">
+                <div class="bar" id="progressBar"></div>
+            </div>
+            <div class="muted" id="progressText">0 of 0 done</div>
+        </div>
+        <div class="footer-note">
+            Tip: Keep 2 portfolio projects ready — one DE+BI pipeline, one AI/GenAI “chat with data/docs”.
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="card half">
+            <h2>Phase 1 — Core Must-Haves <span class="pill ok">SQL + Python + Modeling</span></h2>
+
+            <details open>
+                <summary>SQL</summary>
+                <div class="checklist" data-section="sql">
+                    <label><input type="checkbox" data-id="sql-joins">Joins, CTEs, window functions</label>
+                    <label><input type="checkbox" data-id="sql-dedupe">Deduping + handling late/duplicate records</label>
+                    <label><input type="checkbox" data-id="sql-funnel">Funnel / cohort / retention queries</label>
+                    <label><input type="checkbox" data-id="sql-quality">Data quality checks (nulls, duplicates, referential integrity)</label>
+                    <label><input type="checkbox" data-id="sql-perf">Performance basics (indexes/partitions, reading plans conceptually)</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Python for Analytics</summary>
+                <div class="checklist" data-section="python">
+                    <label><input type="checkbox" data-id="py-pandas">pandas (groupby, merge, datetime)</label>
+                    <label><input type="checkbox" data-id="py-numpy">NumPy fundamentals</label>
+                    <label><input type="checkbox" data-id="py-viz">Basic visualization (matplotlib/plotly basics)</label>
+                    <label><input type="checkbox" data-id="py-reuse">Reusable functions + clean notebooks/scripts</label>
+                    <label><input type="checkbox" data-id="py-testing">Basic testing mindset (simple checks / assertions)</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Data Modeling</summary>
+                <div class="checklist" data-section="modeling">
+                    <label><input type="checkbox" data-id="dm-star">Star schema (fact/dimension, grain)</label>
+                    <label><input type="checkbox" data-id="dm-scd">SCD Type 1 / Type 2 (when to use)</label>
+                    <label><input type="checkbox" data-id="dm-kpi">KPI definitions + avoiding double counting</label>
+                </div>
+            </details>
+        </div>
+
+        <div class="card half">
+            <h2>Phase 2 — Azure + Databricks + Snowflake <span class="pill ok">DE / AE layer</span></h2>
+
+            <details open>
+                <summary>Azure Data Factory</summary>
+                <div class="checklist" data-section="adf">
+                    <label><input type="checkbox" data-id="adf-pipelines">Pipelines, activities, triggers</label>
+                    <label><input type="checkbox" data-id="adf-params">Parameters + dynamic content</label>
+                    <label><input type="checkbox" data-id="adf-incremental">Incremental loads (watermarking strategy)</label>
+                    <label><input type="checkbox" data-id="adf-monitoring">Monitoring, retries, failure handling</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Databricks (Spark)</summary>
+                <div class="checklist" data-section="databricks">
+                    <label><input type="checkbox" data-id="dbx-pyspark">PySpark transformations + joins + partitions/shuffles</label>
+                    <label><input type="checkbox" data-id="dbx-delta">Delta Lake patterns (bronze/silver/gold)</label>
+                    <label><input type="checkbox" data-id="dbx-jobs">Jobs/workflows scheduling + parameterization</label>
+                    <label><input type="checkbox" data-id="dbx-perf">Performance/cost tuning basics (caching, partitioning, cluster sizing)</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Snowflake</summary>
+                <div class="checklist" data-section="snowflake">
+                    <label><input type="checkbox" data-id="sf-warehouses">Warehouses + cost/performance basics</label>
+                    <label><input type="checkbox" data-id="sf-partitions">Micro-partitions + clustering (when/why)</label>
+                    <label><input type="checkbox" data-id="sf-features">Time Travel / Streams / Tasks (high level)</label>
+                    <label><input type="checkbox" data-id="sf-modeling">Staging → curated marts modeling flow</label>
+                </div>
+            </details>
+        </div>
+
+        <div class="card half">
+            <h2>Phase 3 — BI / Analytics <span class="pill accent">Power BI</span></h2>
+            <details open>
+                <summary>Power BI skills</summary>
+                <div class="checklist" data-section="pbi">
+                    <label><input type="checkbox" data-id="pbi-model">Data modeling + relationships best practices</label>
+                    <label><input type="checkbox" data-id="pbi-dax">DAX: CALCULATE, filter context, measures vs columns</label>
+                    <label><input type="checkbox" data-id="pbi-time">Time intelligence basics</label>
+                    <label><input type="checkbox" data-id="pbi-perf">Performance: star schema, reduce cardinality, incremental refresh concepts</label>
+                    <label><input type="checkbox" data-id="pbi-story">Storytelling: KPIs → insights → actions</label>
+                </div>
+            </details>
+        </div>
+
+        <div class="card half">
+            <h2>Phase 4 — AI / GenAI Use Cases <span class="pill warn">modern interviews</span></h2>
+            <details open>
+                <summary>AI use cases to explain clearly</summary>
+                <div class="checklist" data-section="ai">
+                    <label><input type="checkbox" data-id="ai-forecast">Forecasting + anomaly detection (spikes, seasonality)</label>
+                    <label><input type="checkbox" data-id="ai-classify">Classification (churn/lead scoring/ticket routing)</label>
+                    <label><input type="checkbox" data-id="ai-nlp">NLP (sentiment, topics, entity extraction)</label>
+                    <label><input type="checkbox" data-id="ai-genai-sql">GenAI: natural language → SQL / insights (with guardrails)</label>
+                    <label><input type="checkbox" data-id="ai-rag">RAG: chat over internal docs/data with grounding + citations</label>
+                </div>
+                <p class="small">Goal: speak in business terms (problem → data → method → measurable outcome).</p>
+            </details>
+
+            <details>
+                <summary>Latest tech to mention (high level)</summary>
+                <ul class="muted">
+                    <li>Microsoft Fabric / Copilot in analytics workflows</li>
+                    <li>Databricks lakehouse + vector search / RAG patterns</li>
+                    <li>Snowflake Cortex + search + AI SQL functions</li>
+                    <li>Evaluation basics (quality, hallucinations, prompt grounding)</li>
+                </ul>
+            </details>
+        </div>
+
+        <div class="card">
+            <h2>Phase 5 — Portfolio Projects <span class="pill ok">2 demos</span></h2>
+            <details open>
+                <summary>Project A (DE + BI): Modern Lakehouse to Dashboard</summary>
+                <div class="checklist" data-section="projA">
+                    <label><input type="checkbox" data-id="pa-ingest">ADF ingestion → storage layer</label>
+                    <label><input type="checkbox" data-id="pa-transform">Databricks transforms (Delta bronze/silver/gold)</label>
+                    <label><input type="checkbox" data-id="pa-warehouse">Snowflake curated layer (or Synapse) for BI</label>
+                    <label><input type="checkbox" data-id="pa-dashboard">Power BI dashboard (KPI + drilldowns)</label>
+                    <label><input type="checkbox" data-id="pa-incremental">Incremental loads + monitoring + retry strategy</label>
+                    <label><input type="checkbox" data-id="pa-dq">Data quality checks + documentation</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Project B (AI/GenAI): Chat with Data/Docs (RAG)</summary>
+                <div class="checklist" data-section="projB">
+                    <label><input type="checkbox" data-id="pb-scope">Pick scope: docs, wiki pages, dataset, or both</label>
+                    <label><input type="checkbox" data-id="pb-index">Index content (search/vector approach)</label>
+                    <label><input type="checkbox" data-id="pb-ground">Ground responses with retrieved context + citations</label>
+                    <label><input type="checkbox" data-id="pb-guardrails">Add guardrails (PII, allowed queries, refusal rules)</label>
+                    <label><input type="checkbox" data-id="pb-demo">Small demo UI + 5 sample questions + expected answers</label>
+                </div>
+            </details>
+        </div>
+
+        <div class="card half">
+            <h2>Phase 6 — Interview Practice <span class="pill accent">DA vs DE</span></h2>
+
+            <details open>
+                <summary>Data Analyst focus</summary>
+                <div class="checklist" data-section="da">
+                    <label><input type="checkbox" data-id="da-kpi">KPI definition + metric pitfalls</label>
+                    <label><input type="checkbox" data-id="da-dax-debug">DAX debugging approach (filter context)</label>
+                    <label><input type="checkbox" data-id="da-dashboard-story">End-to-end dashboard story (requirements → delivery)</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Data Engineer focus</summary>
+                <div class="checklist" data-section="de">
+                    <label><input type="checkbox" data-id="de-watermark">Incremental loads + watermark patterns</label>
+                    <label><input type="checkbox" data-id="de-backfill">Late-arriving data + backfills</label>
+                    <label><input type="checkbox" data-id="de-idempotent">Idempotency + reruns + data reconciliation</label>
+                    <label><input type="checkbox" data-id="de-perf">Spark + Snowflake performance basics</label>
+                    <label><input type="checkbox" data-id="de-orchestration">Orchestration + monitoring + alerts</label>
+                </div>
+            </details>
+        </div>
+
+        <div class="card half">
+            <h2>Phase 7 — Job Search Setup <span class="pill ok">fast pipeline</span></h2>
+            <details open>
+                <summary>Resume + LinkedIn</summary>
+                <div class="checklist" data-section="job">
+                    <label><input type="checkbox" data-id="job-resume2">Two resumes: Data Analyst + Data Engineer</label>
+                    <label><input type="checkbox" data-id="job-projects">Pin 2 projects with screenshots + short write-up</label>
+                    <label><input type="checkbox" data-id="job-keywords">Target titles/keywords: DA/BI/AE/DE</label>
+                    <label><input type="checkbox" data-id="job-apply">Weekly application plan + tracking sheet</label>
+                    <label><input type="checkbox" data-id="job-mock">Mock interviews: SQL + Power BI + DE concepts</label>
+                </div>
+            </details>
+
+            <details>
+                <summary>Suggested role titles</summary>
+                <ul class="muted">
+                    <li><b>DA</b>: Data Analyst, BI Analyst, Power BI Developer, Analytics Analyst</li>
+                    <li><b>DE</b>: Data Engineer, Analytics Engineer, BI Engineer, Azure Data Engineer</li>
+                </ul>
+            </details>
+        </div>
+
+    </div>
+
+    <p class="footer-note">
+        Want this tailored? Add her years of experience + target role (DA vs DE) and I can tune the checklist items and prioritize.
+    </p>
+</div>
+
+<script>
+    const STORAGE_KEY = "prepChecklistState_v1";
+
+    const qs = (sel, el=document) => el.querySelector(sel);
+    const qsa = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    const checkboxes = qsa('input[type="checkbox"][data-id]');
+    const progressBar = qs("#progressBar");
+    const progressText = qs("#progressText");
+    const doneCountEl = qs("#doneCount");
+    const totalCountEl = qs("#totalCount");
+    const percentDoneEl = qs("#percentDone");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyState(state) {
+      checkboxes.forEach(cb => {
+        cb.checked = !!state[cb.dataset.id];
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      totalCountEl.textContent = total;
+      doneCountEl.textContent = done;
+      percentDoneEl.textContent = pct + "%";
+
+      progressBar.style.width = pct + "%";
+      progressText.textContent = `${done} of ${total} done`;
+    }
+
+    function setAll(checked) {
+      const state = loadState();
+      checkboxes.forEach(cb => {
+        cb.checked = checked;
+        state[cb.dataset.id] = checked;
+      });
+      saveState(state);
+      updateProgress();
+    }
+
+    // Save on change
+    checkboxes.forEach(cb => {
+      cb.addEventListener("change", () => {
+        const state = loadState();
+        state[cb.dataset.id] = cb.checked;
+        saveState(state);
+        updateProgress();
+      });
+    });
+
+    // Buttons
+    qs("#expandAll").addEventListener("click", () => {
+      qsa("details").forEach(d => d.open = true);
+    });
+
+    qs("#collapseAll").addEventListener("click", () => {
+      qsa("details").forEach(d => d.open = false);
+    });
+
+    qs("#checkAll").addEventListener("click", () => setAll(true));
+    qs("#uncheckAll").addEventListener("click", () => setAll(false));
+
+    qs("#reset").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      setAll(false);
+    });
+
+    // Init
+    applyState(loadState());
+</script>
+</body>
+</html>
